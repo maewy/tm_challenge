@@ -9,14 +9,18 @@ class CompanyController
 {
     public function index()
     {
-        $companies = Company::all()->paginate();
-        return Inertia::render('Company/Index', ['Companies' => $companies]);
+        $companies = Company::paginate(10);
+
+        return Inertia::render('Company/Index', [
+            'companies' => $companies,
+        ]);
     }
 
     public function show(Company $company)
     {
-        $company = Company::all()->findOrFail($company->id);
-        return Inertia::render('Company/Show', ['Company' => $company]);
+        return Inertia::render('Company/Show', [
+            'company' => $company,
+        ]);
     }
 
 }

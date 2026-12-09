@@ -1,5 +1,18 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Public\CompanyController as Company;
+use App\Http\Controllers\Public\JobOfferController as Job;
 
-Route::inertia('/', 'welcome')->name('home');
+Route::inertia('/', 'landing')->name('home');
+
+//Public
+Route::get('/companies', [Company::class, 'index'])
+    ->name('companies.index');
+Route::get('/companies/{company}', [Company::class, 'show'])
+    ->name('companies.show');
+
+Route::get('/jobs', [Job::class, 'index'])
+    ->name('jobs.index');
+Route::get('/jobs/{job}', [Job::class, 'show'])
+    ->name('jobs.show');
