@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers\Public;
 
+use App\Http\Controllers\Controller;
 use App\Models\Company;
 use App\Models\JobOffer;
 use Inertia\Inertia;
 
-class CompanyController
+class CompanyController extends Controller
 {
     public function index()
     {
