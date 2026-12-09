@@ -4,7 +4,7 @@ use App\Http\Controllers\Public\CompanyController as Company;
 use App\Http\Controllers\Public\JobOfferController as Job;
 use Illuminate\Support\Facades\Route;
 
-Route::inertia('/', 'landing')->name('home');
+Route::get('/', [Company::class, 'landing'])->name('home');
 
 //Public
 Route::get('/companies', [Company::class, 'index'])

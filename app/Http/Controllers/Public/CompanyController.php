@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Public;
 
 use App\Models\Company;
+use App\Models\JobOffer;
 use Inertia\Inertia;
 
 class CompanyController
@@ -28,6 +29,22 @@ class CompanyController
 
         return Inertia::render('Company/Show', [
             'company' => $company,
+        ]);
+    }
+
+    public function landing() {
+        $jobs = JobOffer::with('company')
+            ->latest()
+            ->take(3)
+            ->get();
+
+        $companies = Company::latest()
+            ->take(3)
+            ->get();
+
+        return Inertia::render('landing', [
+            'jobs' => $jobs,
+            'companies' => $companies,
         ]);
     }
 

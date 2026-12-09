@@ -45,29 +45,25 @@ export default function Show({ company }: Props) {
                 <Separator className="my-10" />
 
                 <section className="mb-10">
-                    <h2 className="mb-5 text-xl font-semibold">
+                    <h2 className="mb-4 text-xl font-semibold">
                         Adresse
                     </h2>
 
-                    <Card className="max-w-md">
-                            <CardContent className="flex items-start gap-4">
-                                <div className="rounded-lg bg-muted p-3">
-                                    <MapPin className="h-5 w-5" />
-                                </div>
+                    <div className="flex items-start gap-3 text-muted-foreground">
+                        <MapPin className="mt-1 h-5 w-5 shrink-0" />
 
-                                <div>
-                                    <p className="font-medium">
-                                        {company.address.street}{" "}
-                                        {company.address.street_number}
-                                    </p>
+                        <address className="not-italic leading-7">
+                            <p className="font-medium text-foreground">
+                                {company.address.street}{" "}
+                                {company.address.street_number}
+                            </p>
 
-                                    <p className="text-sm text-muted-foreground">
-                                        {company.address.postal_code}{" "}
-                                        {company.address.city}
-                                    </p>
-                                </div>
-                            </CardContent>
-                    </Card>
+                            <p>
+                                {company.address.postal_code}{" "}
+                                {company.address.city}
+                            </p>
+                        </address>
+                    </div>
                 </section>
 
                 <Separator className="my-10" />

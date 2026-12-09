@@ -1,6 +1,6 @@
-
 import { Link, usePage } from "@inertiajs/react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 const navigation = [
     { label: "Home", href: "/" },
@@ -11,13 +11,15 @@ const navigation = [
 export default function PublicNavbar() {
     const { url } = usePage();
 
+    const currentUrl = url.split("?")[0];
+
     const isActive = (href: string) => {
         if (href === "/") {
-            return url.split("?")[0] === "/";
+            return currentUrl === "/";
         }
 
-        return url.split("?")[0] === href ||
-            url.split("?")[0].startsWith(`${href}/`);
+        return currentUrl === href ||
+            currentUrl.startsWith(`${href}/`);
     };
 
     return (
@@ -30,28 +32,45 @@ export default function PublicNavbar() {
                     JobPortal
                 </Link>
 
-                <nav className="flex items-center gap-2">
-                    {navigation.map((item) => {
-                        const active = isActive(item.href);
+                <div className="flex items-center gap-6">
+                    <nav className="flex items-center gap-2">
+                        {navigation.map((item) => {
+                            const active = isActive(item.href);
 
-                        return (
-                            <Link
-                                key={item.href}
-                                href={item.href}
-                                aria-current={active ? "page" : undefined}
-                                className={cn(
-                                    "rounded-md px-4 py-2 text-sm font-medium transition-colors",
-                                    active
-                                        ? "bg-gray-900 text-white"
-                                        : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
-                                )}
-                            >
-                                {item.label}
+                            return (
+                                <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    aria-current={active ? "page" : undefined}
+                                    className={cn(
+                                        "rounded-md px-4 py-2 text-sm font-medium transition-colors",
+                                        active
+                                            ? "bg-gray-900 text-white"
+                                            : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
+                                    )}
+                                >
+                                    {item.label}
+                                </Link>
+                            );
+                        })}
+                    </nav>
+
+                    <div className="flex items-center gap-2 border-l pl-6">
+                        <Button variant="ghost">
+                            <Link href="/login">
+                                Anmelden
                             </Link>
-                        );
-                    })}
-                </nav>
+                        </Button>
+
+                        <Button>
+                            <Link href="/register">
+                                Registrieren
+                            </Link>
+                        </Button>
+                    </div>
+                </div>
             </div>
         </header>
     );
 }
+
