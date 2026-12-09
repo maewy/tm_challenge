@@ -2,11 +2,10 @@
 import PublicLayout from "@/layouts/PublicLayout";
 import CompanyCard from "@/components/CompanyCard";
 import Company from "@/types/company";
-
+import PaginationData from "@/types/pagination";
+import Pagination from "@/components/Pagination";
 interface Props {
-    companies: {
-        data: Company[];
-    };
+    companies: PaginationData<Company>
 }
 
 export default function Index({ companies }: Props) {
@@ -30,6 +29,7 @@ export default function Index({ companies }: Props) {
                         />
                     ))}
                 </div>
+                <Pagination pagination={companies} />
             </div>
         </PublicLayout>
     );

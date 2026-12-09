@@ -90,7 +90,7 @@ export default function Show({ company }: Props) {
                             {company.jobs.map((jobOffer) => (
                                 <JobOfferCard
                                     key={jobOffer.id}
-                                    jobOffer={jobOffer}
+                                    job={jobOffer}
                                 />
                             ))}
                         </div>

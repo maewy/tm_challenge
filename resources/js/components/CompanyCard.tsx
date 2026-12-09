@@ -29,7 +29,7 @@ export default function CompanyCard({ company }: CompanyCardProps) {
                         href={`/companies/${company.id}`}
                         className="flex flex-row items-center justify-center gap-2"
                     >
-                        View company
+                        Zum Untenehmen
                         <ArrowRight className="h-4 w-4 shrink-0" />
                     </Link>
                 </Button>

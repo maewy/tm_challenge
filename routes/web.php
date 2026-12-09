@@ -14,5 +14,5 @@ Route::get('/companies/{company}', [Company::class, 'show'])
 
 Route::get('/jobs', [Job::class, 'index'])
     ->name('jobs.index');
-Route::get('/jobs/{job}', [Job::class, 'show'])
+Route::get('/jobs/{jobOffer}', [Job::class, 'show'])
     ->name('jobs.show');

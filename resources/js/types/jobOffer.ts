@@ -7,6 +7,6 @@ export default interface JobOffer{
     description: string;
     due_to: string;
     location: string;
-    company?: Company;
+    company: Company;
     user: User;
 }

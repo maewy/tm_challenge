@@ -9,7 +9,7 @@ class CompanyController
 {
     public function index()
     {
-        $companies = Company::paginate(10);
+        $companies = Company::paginate(12);
 
         return Inertia::render('Company/Index', [
             'companies' => $companies,
