@@ -12,7 +12,7 @@ class UpdateJobOfferRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +23,32 @@ class UpdateJobOfferRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title' => 'required|string|max:255',
+            'description' => 'required|string|min:20',
+            'due_to' => 'required|date|after:today',
+            'location' => 'required|string|max:255',
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'title' => 'Stellentitel',
+            'description' => 'Stellenbeschreibung',
+            'due_to' => 'Bewerbungsfrist',
+            'location' => 'Arbeitsort',
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'required' => ':attribute ist erforderlich.',
+            'string' => ':attribute muss ein gültiger Text sein.',
+            'max' => ':attribute darf maximal :max Zeichen enthalten.',
+            'min' => ':attribute muss mindestens :min Zeichen enthalten.',
+            'date' => ':attribute muss ein gültiges Datum sein.',
+            'after' => ':attribute muss in der Zukunft liegen.',
         ];
     }
 }

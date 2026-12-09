@@ -4,7 +4,6 @@ namespace App\Policies;
 
 use App\Models\JobOffer;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class JobOfferPolicy
 {
@@ -13,7 +12,7 @@ class JobOfferPolicy
      */
     public function viewAny(User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -21,7 +20,7 @@ class JobOfferPolicy
      */
     public function view(User $user, JobOffer $jobOffer): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -29,7 +28,7 @@ class JobOfferPolicy
      */
     public function create(User $user): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -37,7 +36,7 @@ class JobOfferPolicy
      */
     public function update(User $user, JobOffer $jobOffer): bool
     {
-        return false;
+        return $user->company_id === $jobOffer->company_id;
     }
 
     /**
@@ -45,7 +44,7 @@ class JobOfferPolicy
      */
     public function delete(User $user, JobOffer $jobOffer): bool
     {
-        return false;
+        return $user->company_id === $jobOffer->company_id;
     }
 
     /**

@@ -83,7 +83,7 @@ class CompanyController extends Controller
      */
     public function destroy(Company $company)
     {
-        Gate::authorize('view', $company);
+        Gate::authorize('delete', $company);
 
         $company->delete();
         return redirect()
