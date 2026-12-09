@@ -1,11 +1,37 @@
+
 import PublicLayout from "@/layouts/PublicLayout";
+import CompanyCard from "@/components/CompanyCard";
+import Company from "@/types/company";
 
-export default function Index({}) {
-    return (
-        <h1>Hello</h1>
-
-    )
+interface Props {
+    companies: {
+        data: Company[];
+    };
 }
-Index.layout = (page: React.ReactNode) => (
-    <PublicLayout>{page}</PublicLayout>
-);
+
+export default function Index({ companies }: Props) {
+    return (
+        <PublicLayout>
+            <div className="mx-auto max-w-7xl px-6 py-10">
+                <div className="mb-8">
+                    <h1 className="text-3xl font-bold tracking-tight">
+                        Unternehmen
+                    </h1>
+                    <p className="mt-2 text-muted-foreground">
+                        Endecke registrierte Unternehmen.
+                    </p>
+                </div>
+
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                    {companies.data.map((company) => (
+                        <CompanyCard
+                            key={company.id}
+                            company={company}
+                        />
+                    ))}
+                </div>
+            </div>
+        </PublicLayout>
+    );
+}
+

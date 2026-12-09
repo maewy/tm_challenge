@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Public\CompanyController as Company;
 use App\Http\Controllers\Public\JobOfferController as Job;
+use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'landing')->name('home');
 

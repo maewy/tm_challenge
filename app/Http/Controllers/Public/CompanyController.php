@@ -18,6 +18,14 @@ class CompanyController
 
     public function show(Company $company)
     {
+
+        $company->load([
+            'address',
+            'jobs' => function ($query) {
+                $query->latest();
+            },
+        ]);
+
         return Inertia::render('Company/Show', [
             'company' => $company,
         ]);

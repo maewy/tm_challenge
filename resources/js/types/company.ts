@@ -5,5 +5,5 @@ export default interface Company{
     name: string;
     profile?: string;
     address: Address;
-    jobOffers: JobOffer[];
+    jobs: JobOffer[];
 }
