@@ -49,8 +49,13 @@ class AuthController extends Controller
                 ]);
 
                 $company->address()->associate($address);
+                $company->save();
+
+                $role = User::ROLE_ADMIN;
             } else {
                 $company = Company::findOrfail($data['company_id']);
+
+                $role = User::ROLE_EMPLOYEE;
             }
 
             $user = User::create([
@@ -64,6 +69,7 @@ class AuthController extends Controller
             ]);
 
             $user->company()->associate($company);
+            $user->role = $role;
             $user->save();
 
             return $user;

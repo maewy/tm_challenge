@@ -34,11 +34,11 @@ class RegisterRequest extends FormRequest
             'company_id' => 'required_if:create_company,false|nullable|exists:companies,id',
 
             'company_name' => 'required_if:create_company,true|nullable|string|max:255|unique:companies,name',
-            'company_profile' => 'nullable|string|max:255',
+            'company_profile' => 'nullable|string|max:1000',
 
             'street' => 'required_if:create_company,true|nullable|string|max:255',
             'street_number' => 'required_if:create_company,true|nullable|string|max:50',
-            'postal_code' => 'required_if:create_company,true|nullable|string|max:20',
+            'postal_code' => 'required_if:create_company,true|nullable|string|max:5',
             'city' => 'required_if:create_company,true|nullable|string|max:255',
         ];
     }

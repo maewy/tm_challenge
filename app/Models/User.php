@@ -22,6 +22,7 @@ use Illuminate\Support\Carbon;
  * @property string $email
  * @property Carbon|null $email_verified_at
  * @property string $password
+ * @property string $role
  * @property string|null $remember_token
  * @property int|null $company_id
  * @property Carbon|null $created_at
@@ -33,6 +34,9 @@ class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
+
+    public const string ROLE_EMPLOYEE = 'employee';
+    public const string ROLE_ADMIN = 'admin';
 
     /**
      * Get the attributes that should be cast.
