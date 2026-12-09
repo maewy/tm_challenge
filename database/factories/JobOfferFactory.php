@@ -2,7 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Company;
 use App\Models\JobOffer;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,7 +20,12 @@ class JobOfferFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'title' => fake()->jobTitle(),
+            'description' => fake()->paragraphs(3, true),
+            'due_to' => fake()->dateTimeBetween('now', '+3 months'),
+            'location' => fake()->city(),
+            'company_id' => Company::factory(),
+            'user_id' => User::factory(),
         ];
     }
 }

@@ -18,7 +18,10 @@ class AddressFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'street' => fake()->streetAddress(),
+            'street_number' => fake()->buildingNumber(),
+            'postal_code' => fake()->postcode(),
+            'city' => fake()->city(),
         ];
     }
 }
