@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateCompanyRequest extends FormRequest
 {
@@ -23,9 +24,10 @@ class UpdateCompanyRequest extends FormRequest
     public function rules(): array
     {
         $company = $this->user()->company;
+
         return [
-            'company_name' => 'required|string|max:255|unique:companies,name',
-            'company_profile' => 'nullable|string|max:1000',
+            'name' => ['required', 'string', 'max:255', Rule::unique('companies', 'name')->ignore($company)],
+            'profile' => 'nullable|string|max:1000',
 
             'street' => 'required|string|max:255',
             'street_number' => 'required|nullable|string|max:50',

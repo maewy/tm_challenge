@@ -27,7 +27,6 @@ class StoreJobOfferRequest extends FormRequest
             'description' => 'required|string',
             'due_to' => 'required|date|after:today',
             'location' => 'required|string|max:255',
-            'employment_type' => 'required|string|max:255',
         ];
     }
 
@@ -52,5 +51,4 @@ class StoreJobOfferRequest extends FormRequest
             'after' => ':attribute muss in der Zukunft liegen.',
         ];
     }
-
 }
