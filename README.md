@@ -4,64 +4,82 @@
 ### Database
 Used Database: SQLite (default)
 
-For simplicity reason it's assumed, that only addresses in Germany are being processed. 
-
 ```mermaid
+
 erDiagram
-    COMPANIES ||--o{ USERS : ""
-    COMPANIES ||--o{ JOB_OFFERS : ""
-    USERS ||--o{ JOB_OFFERS : ""
-    ADDRESSES ||--o{ COMPANIES : ""
+    COMPANIES ||--o{ USERS : employs
+    COMPANIES ||--o{ JOB_OFFERS : publishes
+    USERS ||--o{ JOB_OFFERS : creates
+    ADDRESSES o|--o{ COMPANIES : has
 
     COMPANIES {
-        int id PK
-        string name UK
-        text profile
-        int address_id FK
+        bigint id PK
+        varchar name UK
+        text profile "nullable"
+        bigint address_id FK "nullable"
+        timestamp created_at
+        timestamp updated_at
     }
-    
+
     ADDRESSES {
-        int id PK
-        string street
-        string street_number
-        string postal_code
-        string city
+        bigint id PK
+        varchar street
+        varchar city
+        varchar street_number
+        varchar postal_code "max 5"
+        timestamp created_at
+        timestamp updated_at
     }
 
     USERS {
-        int id PK
-        string username UK
-        string first_name
-        string last_name
-        text profile
-        int company_id FK
-        string role
+        bigint id PK
+        varchar username UK
+        varchar first_name "nullable"
+        varchar last_name "nullable"
+        text profile "nullable"
+        varchar email UK
+        timestamp email_verified_at "nullable"
+        varchar password
+        varchar role "default employee"
+        varchar remember_token "nullable"
+        bigint company_id "nullable"
+        timestamp created_at
+        timestamp updated_at
     }
 
     JOB_OFFERS {
-        int id PK
-        string title
+        bigint id PK
+        varchar title
         text description
         date due_to
-        string location
-        int company_id FK
-        int created_by FK
-        string employment_type
+        varchar location "nullable"
+        bigint company_id FK
+        bigint user_id FK
+        timestamp created_at
+        timestamp updated_at
     }
+
 ```
 
-## Task
-- [ ] Concept
-  - [x] ERD
-  - [ ] UML CLASS Diagram
-  - [ ] Permission Matrix
-- [x] Installation
-- [ ] Application
-  - [ ] Create Tables incl. relations
-  - [ ] Create Controller
-  - [ ] Create Routing
-- [ ] Views
-  - [ ] Create / Update Form
-  - [ ] Overview 
-  - [ ] Details
-  
+## Tech Stack
+- Laravel 13.45
+- PHP 8.3
+- React
+- shadcn/ui
+
+## Comments
+### Learnings
+- Basics of Laravel
+- Basics of PHP
+- Basic routing
+- Using React with Laravel
+- The importance of consistency in naming conventions in Laravel
+- MVC architecture
+### Struggles
+- Implementing CRUD functionality and working with routes
+- Maintaining consistency
+- Keeping track of all files
+- Using Git consistently
+### Use of AI
+Used AI for frontend design, explanations, and debugging.
+
