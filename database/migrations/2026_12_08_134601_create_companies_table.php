@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('companies', function (Blueprint $table) {
             $table->id();
             $table->string('name', 255)->unique();
-            $table->text('profile');
-            $table->foreignId('address_id')->constrained()->nullOnDelete();
+            $table->text('profile')->nullable();
+            $table->foreignId('address_id')->nullable()->constrained()->nullOnDelete();
             $table->timestamps();
         });
     }
