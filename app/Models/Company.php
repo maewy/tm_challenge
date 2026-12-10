@@ -8,19 +8,17 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
  * @property string $name
  * @property string|null $profile
- * @property int $addressID
+ * @property int|null $addressID
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-
-#[Fillable(['name', 'profile'])]
+#[Fillable(['name', 'profile', 'addressID', 'address_id'])]
 class Company extends Model
 {
     /** @use HasFactory<CompanyFactory> */

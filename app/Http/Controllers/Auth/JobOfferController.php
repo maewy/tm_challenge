@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreJobOfferRequest;
 use App\Http\Requests\UpdateJobOfferRequest;
 use App\Models\JobOffer;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 
@@ -20,7 +21,7 @@ class JobOfferController extends Controller
             ->latest()
             ->paginate(3);
 
-        return Inertia::render('Auth/JobOffers/Index', [
+        return Inertia::render('auth/JobOffers/Index', [
             'jobs' => $jobs,
         ]);
     }
@@ -31,7 +32,8 @@ class JobOfferController extends Controller
     public function create()
     {
         Gate::authorize('create', JobOffer::class);
-        return Inertia::render('Auth/JobOffers/Create');
+
+        return Inertia::render('auth/JobOffers/Create');
     }
 
     /**
@@ -48,20 +50,21 @@ class JobOfferController extends Controller
         $jobOffer = DB::transaction(function () use ($data, $user) {
 
             $jobOffer = new JobOffer([
-                    'title' => $data['name'],
-                    'description' => $data['description'],
-                    'due_to' => $data['due_to'],
-                    'location' => $data['location'],
+                'title' => $data['title'],
+                'description' => $data['description'],
+                'due_to' => $data['due_to'],
+                'location' => $data['location'],
             ]);
 
             $jobOffer->company_id = auth()->user()->company_id;
             $jobOffer->user()->associate($user);
             $jobOffer->save();
+
             return $jobOffer;
         });
 
         return redirect()
-            ->route('job.show', $jobOffer)
+            ->route('my-jobs.show', $jobOffer)
             ->with('success', 'Stellenausschreibung erfolgreich erstellt.');
     }
 
@@ -72,7 +75,7 @@ class JobOfferController extends Controller
     {
         $jobOffer->load('company');
 
-        return Inertia::render('Auth/JobOffers/Show', [
+        return Inertia::render('auth/JobOffers/Show', [
             'job' => $jobOffer,
         ]);
     }
@@ -84,7 +87,7 @@ class JobOfferController extends Controller
     {
         Gate::authorize('update', $jobOffer);
 
-        return Inertia::render('Auth/JobOffers/Edit', [
+        return Inertia::render('auth/JobOffers/Edit', [
             'job' => $jobOffer,
         ]);
     }
@@ -109,7 +112,7 @@ class JobOfferController extends Controller
         });
 
         return redirect()
-            ->route('jobs.show')
+            ->route('my-jobs.show', $jobOffer)
             ->with('message', 'Stellenausschreibung erfolgreich aktualisiert.');
     }
 
@@ -123,7 +126,7 @@ class JobOfferController extends Controller
         $jobOffer->delete();
 
         return redirect()
-            ->route('jobs.index')
+            ->route('my-jobs.index')
             ->with('message', 'Stellenausschreibung erfolgreich gelöscht.');
 
     }

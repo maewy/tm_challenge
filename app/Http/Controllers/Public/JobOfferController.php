@@ -14,7 +14,7 @@ class JobOfferController extends Controller
             ->latest()
             ->paginate(12);
 
-        return Inertia::render('Public/JobOffers/Index', [
+        return Inertia::render('public/JobOffers/Index', [
             'jobs' => $jobs,
         ]);
     }
@@ -23,7 +23,7 @@ class JobOfferController extends Controller
     {
         $jobOffer->load('company');
 
-        return Inertia::render('Public/JobOffers/Show', [
+        return Inertia::render('public/JobOffers/Show', [
             'job' => $jobOffer,
         ]);
     }

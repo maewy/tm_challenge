@@ -13,7 +13,7 @@ class CompanyController extends Controller
     {
         $companies = Company::paginate(12);
 
-        return Inertia::render('Company/Index', [
+        return Inertia::render('public/Company/Index', [
             'companies' => $companies,
         ]);
     }
@@ -28,12 +28,13 @@ class CompanyController extends Controller
             },
         ]);
 
-        return Inertia::render('Company/Show', [
+        return Inertia::render('public/Company/Show', [
             'company' => $company,
         ]);
     }
 
-    public function landing() {
+    public function landing()
+    {
         $jobs = JobOffer::with('company')
             ->latest()
             ->take(3)
@@ -48,5 +49,4 @@ class CompanyController extends Controller
             'companies' => $companies,
         ]);
     }
-
 }

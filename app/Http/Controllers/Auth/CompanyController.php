@@ -22,8 +22,9 @@ class CompanyController extends Controller
 
         Gate::authorize('view', $company);
 
-        return Inertia::render('Company/Show', [
+        return Inertia::render('auth/Company/Show', [
             'company' => $company,
+            'canUpdate' => auth()->user()->can('update', $company),
         ]);
     }
 
@@ -36,9 +37,9 @@ class CompanyController extends Controller
             ->with('address')
             ->firstOrFail();
 
-        Gate::authorize('view', $company);
+        Gate::authorize('update', $company);
 
-        return Inertia::render('Company/Edit', [
+        return Inertia::render('auth/Company/Edit', [
             'company' => $company,
         ]);
     }
@@ -52,7 +53,7 @@ class CompanyController extends Controller
             ->with('address')
             ->firstOrFail();
 
-        Gate::authorize('view', $company);
+        Gate::authorize('update', $company);
 
         $data = $request->validated();
 
@@ -62,20 +63,19 @@ class CompanyController extends Controller
                 'profile' => $data['profile'] ?? null,
             ]);
 
-            $address = $company->address();
-
-            $address->update([
-                'street' => $data['street'],
-                'city' => $data['city'],
-                'street_number' => $data['street_number'],
-                'postal_code' => $data['postal_code'],
-            ]);
+            if ($company->address) {
+                $company->address->update([
+                    'street' => $data['street'],
+                    'city' => $data['city'],
+                    'street_number' => $data['street_number'],
+                    'postal_code' => $data['postal_code'],
+                ]);
+            }
         });
 
         return redirect()
-            ->route('company.show', $company)
+            ->route('my-company.show')
             ->with('success', 'Unternehmen erfolgreich aktualisiert.');
-
     }
 
     /**
@@ -86,8 +86,9 @@ class CompanyController extends Controller
         Gate::authorize('delete', $company);
 
         $company->delete();
+
         return redirect()
-            ->route('companies.index')
+            ->route('home')
             ->with('success', 'Unternehmen erfolgreich gelöscht.');
     }
 }
