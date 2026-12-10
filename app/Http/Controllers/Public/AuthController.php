@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\RegisterRequest;
 use App\Models\Address;
 use App\Models\Company;
+use App\Models\JobOffer;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -46,10 +47,8 @@ class AuthController extends Controller
                 $company = Company::create([
                     'name' => $data['company_name'],
                     'profile' => $data['company_profile'],
+                    'address_id' => $address->id,
                 ]);
-
-                $company->address()->associate($address);
-                $company->save();
 
                 $role = User::ROLE_ADMIN;
             } else {
@@ -106,5 +105,22 @@ class AuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('login');
+    }
+
+    public function dashboard()
+    {
+        $user = auth()->user();
+
+        $company = $user->company;
+
+        $jobs = JobOffer::where('company_id', $user->company_id)
+            ->latest()
+            ->take(5)
+            ->get();
+
+        return Inertia::render('dashboard', [
+            'company' => $company,
+            'jobs' => $jobs,
+        ]);
     }
 }
